@@ -18,10 +18,6 @@ public class PortafolioController {
     
     @PostMapping("/effectRequest")
     public BrowserRegister manageEffectRequest(@RequestBody BrowserRegister browserRegister) {
-        // Avoid Strict Mode React race condition
-        if (browserRegisterService.findRegisterById(browserRegister.getId())!= null) 
-            return browserRegisterService.findRegisterById(browserRegister.getId());
-
         BrowserRegister resultado = browserRegisterService.saveEntity(browserRegister);
         return resultado;
     }
