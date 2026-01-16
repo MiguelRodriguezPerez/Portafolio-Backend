@@ -12,13 +12,19 @@ public class BrowserRegisterService {
     @Autowired
     BrowserRegisterRepository repo;
 
-    public void saveEntity(BrowserRegister br) {
-        repo.save(br);
+    public BrowserRegister saveEntity(BrowserRegister br) {
+        return repo.save(br);
     }
 
     public void userClickedCVButtonUpdate(BrowserRegister br) {
         br.setUserClickedOnCvButton(true);
         repo.save(br);
     }
+
+    public BrowserRegister findRegisterById(Long id) {
+        return repo.findById(id).orElse(null);
+    }
+
+
     
 }
