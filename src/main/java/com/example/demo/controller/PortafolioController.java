@@ -1,6 +1,8 @@
 package com.example.demo.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.CookieValue;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -22,9 +24,14 @@ public class PortafolioController {
         return resultado;
     }
 
-    @PostMapping("/userClickedCVButton")
-    public Void updateCVButtonField(@RequestBody BrowserRegister browserRegister) {
-        browserRegisterService.userClickedCVButtonUpdate(browserRegister);
-        return null;
+    @GetMapping("/userClickedWorkline")
+    public BrowserRegister manageWorklineClickedEndpoint(@CookieValue(name = "2c10afa37bf2fac57278a" ) String encriptedCookie) {
+        System.out.println(encriptedCookie);
+        return browserRegisterService.userClickedWorkline(encriptedCookie);
+    }
+
+    @GetMapping("/userClickedWeavile")
+    public BrowserRegister manageWeavileClickedEndpoint(@CookieValue(name = "2c10afa37bf2fac57278a" ) String encriptedCookie) {
+        return browserRegisterService.userClickedWeavile(encriptedCookie);
     }
 }

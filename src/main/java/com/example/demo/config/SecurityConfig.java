@@ -25,8 +25,8 @@ public class SecurityConfig {
         Dotenv dotenv = Dotenv.configure().ignoreIfMissing().load();
 
         corsConfiguration.setAllowedOrigins(Arrays.asList(dotenv.get("CLIENT_ALLOWED")));
-        corsConfiguration.setAllowedMethods(Arrays.asList("POST"));
-        corsConfiguration.setAllowCredentials(false);
+        corsConfiguration.setAllowedMethods(Arrays.asList("POST","GET"));
+        corsConfiguration.setAllowCredentials(true);
         corsConfiguration.setAllowedHeaders(Arrays.asList("Authorization","Content-Type"));
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
